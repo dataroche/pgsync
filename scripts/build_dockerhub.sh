@@ -14,7 +14,7 @@ IMAGE_NAME="pgsync"
 TAG="latest"
 
 echo "Building Docker image..."
-docker build -t ${DOCKERHUB_USERNAME}/${IMAGE_NAME}:${TAG} -f Dockerfile.dockerhub .
+docker build --platform=linux/amd64 -t ${DOCKERHUB_USERNAME}/${IMAGE_NAME}:${TAG} -f Dockerfile.dockerhub .
 
 echo "Logging into Docker Hub..."
 echo "${DOCKERHUB_TOKEN}" | docker login -u "${DOCKERHUB_USERNAME}" --password-stdin

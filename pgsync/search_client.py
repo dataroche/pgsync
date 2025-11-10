@@ -412,7 +412,7 @@ def get_search_client(
         hosts: t.List[str] = [url]
         # API
         cloud_id: t.Optional[str] = settings.ELASTICSEARCH_CLOUD_ID
-        api_key: t.Optional[t.Union[str, t.Tuple[str, str]]] = None
+        api_key: t.Optional[t.Union[str, t.Tuple[str, str]]] = settings.ELASTICSEARCH_API_KEY
         http_auth: t.Optional[t.Union[str, t.Tuple[str, str]]] = (
             settings.ELASTICSEARCH_HTTP_AUTH
         )
