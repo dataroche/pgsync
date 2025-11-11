@@ -40,6 +40,7 @@ from .settings import (
     PG_SSLROOTCERT,
     PG_URL_RO,
     PG_USER_RO,
+    PG_SCHEMAS,
     QUERY_CHUNK_SIZE,
     SQLALCHEMY_MAX_OVERFLOW,
     SQLALCHEMY_POOL_PRE_PING,
@@ -227,7 +228,7 @@ class Base(object):
             self.__engine_ro: sa.engine.Engine = _pg_engine(
                 database, echo=False, **kwargs
             )
-        self.__schemas: t.Optional[dict] = None
+        self.__schemas: t.Optional[list[str]] = PG_SCHEMAS.split(",") if PG_SCHEMAS else None
         # models is a dict of f'{schema}.{table}'
         self.__models: dict = {}
         self.__metadata: dict = {}
@@ -369,7 +370,7 @@ class Base(object):
         return self.__engine
 
     @property
-    def schemas(self) -> dict:
+    def schemas(self) -> list[str]:
         """Get the database schema names."""
         if self.__schemas is None:
             self.__schemas = sa.inspect(self.engine).get_schema_names()

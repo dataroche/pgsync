@@ -191,6 +191,8 @@ PG_PASSWORD = env.str("PG_PASSWORD", default=None)
 PG_PORT = env.int("PG_PORT", default=5432)
 PG_SSLMODE = env.str("PG_SSLMODE", default=None)
 PG_SSLROOTCERT = env.str("PG_SSLROOTCERT", default=None)
+# Comma separated list of schemas to watch (the trigger function will be created for each schema)
+PG_SCHEMAS = env.str("PG_SCHEMAS", default=None)
 if PG_URL:
     # If PG_URL is set, we don't need to use the other PG_* variables
     PG_HOST = None
@@ -216,6 +218,7 @@ PG_PORT_RO = env.int("PG_PORT_RO", default=None)
 PG_SSLMODE_RO = env.str("PG_SSLMODE_RO", default=None)
 PG_SSLROOTCERT_RO = env.str("PG_SSLROOTCERT_RO", default=None)
 PG_USER_RO = env.str("PG_USER_RO", default=None)
+
 if PG_URL_RO:
     # If PG_URL_RO is set, we don't need to use the other PG_*_RO variables
     PG_HOST_RO = None
